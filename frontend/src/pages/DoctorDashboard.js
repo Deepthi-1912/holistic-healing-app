@@ -18,6 +18,7 @@ const DoctorDashboard = ({ user, setUser }) => {
   const navigate = useNavigate();
   const [appointments, setAppointments] = useState([]);
   const [patients, setPatients] = useState([]);
+  const [cases, setCases] = useState([]);
   const [loading, setLoading] = useState(false);
 
   // Form states
