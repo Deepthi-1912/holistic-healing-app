@@ -271,51 +271,15 @@ const PatientDashboard = ({ user, setUser }) => {
 
           {/* Symptoms Tab */}
           <TabsContent value="symptoms">
-            <div className="grid lg:grid-cols-2 gap-8">
-              <Card className="p-6 glass-card rounded-2xl" data-testid="add-symptom-card">
-                <h2 className="text-xl font-semibold mb-6">Record Symptom</h2>
-                <form onSubmit={handleAddSymptom} className="space-y-4">
-                  <div>
-                    <Label>Symptom Name</Label>
-                    <Input
-                      value={newSymptom.symptom_name}
-                      onChange={(e) => setNewSymptom({ ...newSymptom, symptom_name: e.target.value })}
-                      placeholder="e.g., Headache, Fatigue"
-                      required
-                      data-testid="symptom-name-input"
-                    />
-                  </div>
-                  <div>
-                    <Label>Severity (1-10): {newSymptom.severity}</Label>
-                    <Slider
-                      value={[newSymptom.severity]}
-                      onValueChange={(value) => setNewSymptom({ ...newSymptom, severity: value[0] })}
-                      min={1}
-                      max={10}
-                      step={1}
-                      className="mt-2"
-                      data-testid="symptom-severity-slider"
-                    />
-                  </div>
-                  <div>
-                    <Label>Notes (Optional)</Label>
-                    <Textarea
-                      value={newSymptom.notes}
-                      onChange={(e) => setNewSymptom({ ...newSymptom, notes: e.target.value })}
-                      placeholder="Additional details..."
-                      data-testid="symptom-notes-input"
-                    />
-                  </div>
-                  <Button type="submit" className="w-full btn-primary" disabled={loading} data-testid="add-symptom-btn">
-                    {loading ? 'Recording...' : 'Record Symptom'}
-                  </Button>
-                </form>
-              </Card>
+            <div className="space-y-8">
+              {/* Visual Symptom Selector */}
+              <SymptomSelector userId={user.id} onSuccess={fetchData} />
 
+              {/* Symptom History */}
               <div className="space-y-4">
-                <h2 className="text-xl font-semibold">Symptom History</h2>
+                <h2 className="text-xl font-semibold">Symptom History / లక్షణాల చరిత్ర</h2>
                 {symptoms.length === 0 ? (
-                  <p className="text-gray-500" data-testid="no-symptoms">No symptoms recorded</p>
+                  <p className="text-gray-500" data-testid="no-symptoms">No symptoms recorded / ఇంకా లక్షణాలు నమోదు కాలేదు</p>
                 ) : (
                   symptoms.map(symptom => (
                     <Card key={symptom.id} className="p-4 glass-card rounded-xl" data-testid={`symptom-${symptom.id}`}>
@@ -327,7 +291,7 @@ const PatientDashboard = ({ user, setUser }) => {
                         </div>
                         <div className="text-right">
                           <div className="text-2xl font-bold text-emerald-600">{symptom.severity}/10</div>
-                          <p className="text-xs text-gray-500">Severity</p>
+                          <p className="text-xs text-gray-500">Severity / తీవ్రత</p>
                         </div>
                       </div>
                     </Card>
