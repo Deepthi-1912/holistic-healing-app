@@ -53,13 +53,15 @@ const DoctorDashboard = ({ user, setUser }) => {
     const config = { headers: { Authorization: `Bearer ${token}` } };
 
     try {
-      const [appts, pats] = await Promise.all([
+      const [appts, pats, caseData] = await Promise.all([
         axios.get(`${API}/appointments`, config),
-        axios.get(`${API}/patients`, config)
+        axios.get(`${API}/patients`, config),
+        axios.get(`${API}/cases`, config)
       ]);
 
       setAppointments(appts.data);
       setPatients(pats.data);
+      setCases(caseData.data);
     } catch (error) {
       toast.error('Failed to fetch data');
     }
