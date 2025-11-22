@@ -9,7 +9,8 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Calendar, Video, Users, FileText, Utensils, LogOut, Leaf } from 'lucide-react';
+import { Calendar, Video, Users, FileText, Utensils, LogOut, Leaf, FolderOpen } from 'lucide-react';
+import CaseHistoryForm from '@/components/CaseHistoryForm';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
