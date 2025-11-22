@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { Calendar, Video, Heart, TrendingUp, FileText, Utensils, LogOut, Leaf } from 'lucide-react';
+import SymptomSelector from '@/components/SymptomSelector';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
