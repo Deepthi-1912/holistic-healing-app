@@ -442,55 +442,132 @@ const PatientDashboard = ({ user, setUser }) => {
 
           {/* Diet Tab */}
           <TabsContent value="diet">
-            <div className="space-y-4">
-              <h2 className="text-xl font-semibold">My Diet Plans</h2>
-              {dietCharts.length === 0 ? (
-                <p className="text-gray-500" data-testid="no-diet-charts">No diet plans yet</p>
-              ) : (
-                dietCharts.map(diet => (
-                  <Card key={diet.id} className="p-6 glass-card rounded-2xl" data-testid={`diet-${diet.id}`}>
-                    <div className="space-y-4">
-                      <div className="grid md:grid-cols-3 gap-4">
-                        <div className="bg-orange-50 p-4 rounded-xl">
-                          <p className="text-sm font-semibold text-orange-700 mb-2">Breakfast</p>
-                          <p className="text-gray-700">{diet.breakfast}</p>
-                        </div>
-                        <div className="bg-yellow-50 p-4 rounded-xl">
-                          <p className="text-sm font-semibold text-yellow-700 mb-2">Lunch</p>
-                          <p className="text-gray-700">{diet.lunch}</p>
-                        </div>
-                        <div className="bg-purple-50 p-4 rounded-xl">
-                          <p className="text-sm font-semibold text-purple-700 mb-2">Dinner</p>
-                          <p className="text-gray-700">{diet.dinner}</p>
-                        </div>
-                      </div>
-                      {diet.snacks && (
-                        <div className="bg-pink-50 p-4 rounded-xl">
-                          <p className="text-sm font-semibold text-pink-700 mb-2">Snacks</p>
-                          <p className="text-gray-700">{diet.snacks}</p>
-                        </div>
-                      )}
-                      <div className="grid md:grid-cols-2 gap-4 mt-4">
-                        <div className="bg-red-50 p-4 rounded-xl">
-                          <p className="text-sm font-semibold text-red-700 mb-2">Foods to Avoid</p>
-                          <p className="text-gray-700">{diet.foods_to_avoid}</p>
-                        </div>
-                        <div className="bg-green-50 p-4 rounded-xl">
-                          <p className="text-sm font-semibold text-green-700 mb-2">Foods to Include</p>
-                          <p className="text-gray-700">{diet.foods_to_include}</p>
-                        </div>
-                      </div>
-                      {diet.notes && (
-                        <div className="bg-blue-50 p-4 rounded-xl mt-4">
-                          <p className="text-sm font-semibold text-blue-700 mb-2">Additional Notes</p>
-                          <p className="text-gray-700">{diet.notes}</p>
-                        </div>
-                      )}
-                      <p className="text-xs text-gray-400 mt-4">Created on {new Date(diet.created_at).toLocaleDateString()}</p>
+            <div className="space-y-8">
+              {/* Daily Compliance Tracker */}
+              <Card className="p-6 glass-card rounded-2xl" data-testid="diet-compliance-tracker">
+                <h2 className="text-xl font-semibold mb-6">Daily Diet Compliance</h2>
+                <div className="grid md:grid-cols-3 gap-4 mb-4">
+                  <div className="bg-orange-50 p-4 rounded-xl border-2 border-orange-200">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <input
+                        type="checkbox"
+                        id="morning-check"
+                        className="w-5 h-5 text-emerald-600"
+                        data-testid="morning-compliance"
+                      />
+                      <label htmlFor="morning-check" className="text-sm font-semibold text-orange-700">
+                        Morning / ఉదయం ✓
+                      </label>
                     </div>
-                  </Card>
-                ))
-              )}
+                    <p className="text-xs text-gray-600">Mark if you followed breakfast plan</p>
+                  </div>
+                  <div className="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-200">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <input
+                        type="checkbox"
+                        id="afternoon-check"
+                        className="w-5 h-5 text-emerald-600"
+                        data-testid="afternoon-compliance"
+                      />
+                      <label htmlFor="afternoon-check" className="text-sm font-semibold text-yellow-700">
+                        Afternoon / మధ్యాహ్నం ✓
+                      </label>
+                    </div>
+                    <p className="text-xs text-gray-600">Mark if you followed lunch plan</p>
+                  </div>
+                  <div className="bg-purple-50 p-4 rounded-xl border-2 border-purple-200">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <input
+                        type="checkbox"
+                        id="evening-check"
+                        className="w-5 h-5 text-emerald-600"
+                        data-testid="evening-compliance"
+                      />
+                      <label htmlFor="evening-check" className="text-sm font-semibold text-purple-700">
+                        Evening / సాయంత్రం ✓
+                      </label>
+                    </div>
+                    <p className="text-xs text-gray-600">Mark if you followed dinner plan</p>
+                  </div>
+                </div>
+                <Button 
+                  onClick={async () => {
+                    const token = localStorage.getItem('token');
+                    const today = new Date().toISOString().split('T')[0];
+                    try {
+                      await axios.post(`${API}/diet-compliance`, {
+                        patient_id: user.id,
+                        date: today,
+                        morning: document.getElementById('morning-check').checked,
+                        afternoon: document.getElementById('afternoon-check').checked,
+                        evening: document.getElementById('evening-check').checked,
+                        notes: ''
+                      }, {
+                        headers: { Authorization: `Bearer ${token}` }
+                      });
+                      toast.success('Diet compliance saved!');
+                    } catch (error) {
+                      toast.error('Failed to save compliance');
+                    }
+                  }}
+                  className="w-full btn-primary"
+                  data-testid="save-compliance-btn"
+                >
+                  Save Today's Compliance
+                </Button>
+              </Card>
+
+              {/* Diet Plans */}
+              <div className="space-y-4">
+                <h2 className="text-xl font-semibold">My Diet Plans</h2>
+                {dietCharts.length === 0 ? (
+                  <p className="text-gray-500" data-testid="no-diet-charts">No diet plans yet</p>
+                ) : (
+                  dietCharts.map(diet => (
+                    <Card key={diet.id} className="p-6 glass-card rounded-2xl" data-testid={`diet-${diet.id}`}>
+                      <div className="space-y-4">
+                        <div className="grid md:grid-cols-3 gap-4">
+                          <div className="bg-orange-50 p-4 rounded-xl">
+                            <p className="text-sm font-semibold text-orange-700 mb-2">Breakfast / ఉదయం</p>
+                            <p className="text-gray-700">{diet.breakfast}</p>
+                          </div>
+                          <div className="bg-yellow-50 p-4 rounded-xl">
+                            <p className="text-sm font-semibold text-yellow-700 mb-2">Lunch / మధ్యాహ్నం</p>
+                            <p className="text-gray-700">{diet.lunch}</p>
+                          </div>
+                          <div className="bg-purple-50 p-4 rounded-xl">
+                            <p className="text-sm font-semibold text-purple-700 mb-2">Dinner / సాయంత్రం</p>
+                            <p className="text-gray-700">{diet.dinner}</p>
+                          </div>
+                        </div>
+                        {diet.snacks && (
+                          <div className="bg-pink-50 p-4 rounded-xl">
+                            <p className="text-sm font-semibold text-pink-700 mb-2">Snacks / చిరుతిండి</p>
+                            <p className="text-gray-700">{diet.snacks}</p>
+                          </div>
+                        )}
+                        <div className="grid md:grid-cols-2 gap-4 mt-4">
+                          <div className="bg-red-50 p-4 rounded-xl">
+                            <p className="text-sm font-semibold text-red-700 mb-2">Foods to Avoid / తినకూడనివి</p>
+                            <p className="text-gray-700">{diet.foods_to_avoid}</p>
+                          </div>
+                          <div className="bg-green-50 p-4 rounded-xl">
+                            <p className="text-sm font-semibold text-green-700 mb-2">Foods to Include / తినవలసినవి</p>
+                            <p className="text-gray-700">{diet.foods_to_include}</p>
+                          </div>
+                        </div>
+                        {diet.notes && (
+                          <div className="bg-blue-50 p-4 rounded-xl mt-4">
+                            <p className="text-sm font-semibold text-blue-700 mb-2">Additional Notes / అదనపు గమనికలు</p>
+                            <p className="text-gray-700">{diet.notes}</p>
+                          </div>
+                        )}
+                        <p className="text-xs text-gray-400 mt-4">Created on {new Date(diet.created_at).toLocaleDateString()}</p>
+                      </div>
+                    </Card>
+                  ))
+                )}
+              </div>
             </div>
           </TabsContent>
         </Tabs>
