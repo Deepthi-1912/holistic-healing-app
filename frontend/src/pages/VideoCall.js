@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Video, VideoOff, Mic, MicOff, PhoneOff, Leaf } from 'lucide-react';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
-const AGORA_APP_ID = 'c1e4ee2e7d354cbaae60fab2ac7c3c98';
+const AGORA_APP_ID = process.env.REACT_APP_AGORA_APP_ID;
 
 const VideoCall = ({ user }) => {
   const { appointmentId } = useParams();
