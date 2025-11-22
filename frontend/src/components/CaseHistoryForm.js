@@ -230,7 +230,7 @@ const CaseHistoryForm = ({ patients, onSuccess }) => {
         </FormSection>
 
         {/* Laboratory Reports */}
-        <FormSection icon={Flask} title="Laboratory & Diagnostic Reports">
+        <FormSection icon={Beaker} title="Laboratory & Diagnostic Reports">
           <Textarea
             value={caseData.lab_reports}
             onChange={(e) => setCaseData({ ...caseData, lab_reports: e.target.value })}
