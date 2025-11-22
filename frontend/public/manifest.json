@@ -1,0 +1,43 @@
+{
+  "short_name": "Holistic Healing",
+  "name": "Holistic Healing - Homeopathic Care",
+  "description": "Experience personalized homeopathic care with online consultations, symptom tracking, and comprehensive health management",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#10b981",
+  "background_color": "#e8f5f0",
+  "orientation": "portrait",
+  "categories": ["health", "medical", "lifestyle"],
+  "lang": "en-US",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "scope": "/",
+  "screenshots": [
+    {
+      "src": "screenshot-mobile.png",
+      "type": "image/png",
+      "sizes": "390x844",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "screenshot-tablet.png",
+      "type": "image/png",
+      "sizes": "1024x768",
+      "form_factor": "wide"
+    }
+  ]
+}
