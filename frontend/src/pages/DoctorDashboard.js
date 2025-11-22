@@ -266,6 +266,57 @@ const DoctorDashboard = ({ user, setUser }) => {
             </div>
           </TabsContent>
 
+          {/* Cases Tab */}
+          <TabsContent value="cases">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-semibold">Case Management</h2>
+              </div>
+              
+              <CaseHistoryForm patients={patients} onSuccess={fetchData} />
+              
+              <div className="mt-8">
+                <h3 className="text-lg font-semibold mb-4">Recent Cases</h3>
+                {cases.length === 0 ? (
+                  <p className="text-gray-500" data-testid="no-cases">No cases created yet</p>
+                ) : (
+                  <div className="space-y-4">
+                    {cases.map(caseItem => (
+                      <Card key={caseItem.id} className="p-6 glass-card rounded-2xl" data-testid={`case-${caseItem.id}`}>
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <p className="font-semibold text-lg">
+                                {patients.find(p => p.id === caseItem.patient_id)?.full_name || 'Unknown Patient'}
+                              </p>
+                              <span className={`px-3 py-1 rounded-full text-xs ${caseItem.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}`}>
+                                {caseItem.status}
+                              </span>
+                            </div>
+                            <div className="space-y-2">
+                              <p className="text-sm text-gray-600">
+                                <span className="font-medium">Chief Complaint:</span> {caseItem.chief_complaint}
+                              </p>
+                              <p className="text-sm text-gray-600">
+                                <span className="font-medium">Duration:</span> {caseItem.duration}
+                              </p>
+                              <p className="text-sm text-gray-600">
+                                <span className="font-medium">Diagnosis:</span> {caseItem.provisional_diagnosis}
+                              </p>
+                              <p className="text-xs text-gray-400 mt-2">
+                                Created on {new Date(caseItem.created_at).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </TabsContent>
+
           {/* Prescriptions Tab */}
           <TabsContent value="prescriptions">
             <Card className="p-6 glass-card rounded-2xl" data-testid="create-prescription-card">
