@@ -153,6 +153,62 @@ class DietChartResponse(BaseModel):
     notes: Optional[str]
     created_at: str
 
+class CaseHistoryCreate(BaseModel):
+    patient_id: str
+    chief_complaint: str
+    present_complaints: str
+    duration: str
+    history_present_illness: str
+    past_medical_history: str
+    family_history: str
+    personal_history: str
+    general_symptoms: str
+    mental_emotional_state: str
+    modalities: str
+    physical_examination: str
+    lab_reports: Optional[str] = None
+    provisional_diagnosis: str
+    diet_plan: str
+    status: str = "active"  # active or inactive
+
+class CaseHistoryResponse(BaseModel):
+    id: str
+    patient_id: str
+    doctor_id: str
+    chief_complaint: str
+    present_complaints: str
+    duration: str
+    history_present_illness: str
+    past_medical_history: str
+    family_history: str
+    personal_history: str
+    general_symptoms: str
+    mental_emotional_state: str
+    modalities: str
+    physical_examination: str
+    lab_reports: Optional[str]
+    provisional_diagnosis: str
+    diet_plan: str
+    status: str
+    created_at: str
+
+class DietComplianceCreate(BaseModel):
+    patient_id: str
+    date: str
+    morning: bool
+    afternoon: bool
+    evening: bool
+    notes: Optional[str] = None
+
+class DietComplianceResponse(BaseModel):
+    id: str
+    patient_id: str
+    date: str
+    morning: bool
+    afternoon: bool
+    evening: bool
+    notes: Optional[str]
+
 class AgoraTokenRequest(BaseModel):
     channel_name: str
     uid: int
