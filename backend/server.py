@@ -516,6 +516,104 @@ async def get_patients(current_user = Depends(get_current_user)):
     patients = await db.users.find({"id": {"$in": patient_ids}}, {"_id": 0, "password": 0}).to_list(1000)
     return [UserResponse(**p) for p in patients]
 
+# Case History Management
+@api_router.post("/cases", response_model=CaseHistoryResponse)
+async def create_case_history(case: CaseHistoryCreate, current_user = Depends(get_current_user)):
+    if current_user["role"] != "doctor":
+        raise HTTPException(status_code=403, detail="Only doctors can create case histories")
+    
+    case_id = str(uuid.uuid4())
+    doc = {
+        "id": case_id,
+        "patient_id": case.patient_id,
+        "doctor_id": current_user["id"],
+        "chief_complaint": case.chief_complaint,
+        "present_complaints": case.present_complaints,
+        "duration": case.duration,
+        "history_present_illness": case.history_present_illness,
+        "past_medical_history": case.past_medical_history,
+        "family_history": case.family_history,
+        "personal_history": case.personal_history,
+        "general_symptoms": case.general_symptoms,
+        "mental_emotional_state": case.mental_emotional_state,
+        "modalities": case.modalities,
+        "physical_examination": case.physical_examination,
+        "lab_reports": case.lab_reports,
+        "provisional_diagnosis": case.provisional_diagnosis,
+        "diet_plan": case.diet_plan,
+        "status": case.status,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.cases.insert_one(doc)
+    return CaseHistoryResponse(**doc)
+
+@api_router.get("/cases", response_model=List[CaseHistoryResponse])
+async def get_cases(patient_id: Optional[str] = None, current_user = Depends(get_current_user)):
+    query = {}
+    if current_user["role"] == "doctor":
+        if patient_id:
+            query["patient_id"] = patient_id
+        else:
+            query["doctor_id"] = current_user["id"]
+    else:
+        query["patient_id"] = current_user["id"]
+    
+    cases = await db.cases.find(query, {"_id": 0}).to_list(1000)
+    return [CaseHistoryResponse(**c) for c in cases]
+
+@api_router.get("/cases/{case_id}", response_model=CaseHistoryResponse)
+async def get_case(case_id: str, current_user = Depends(get_current_user)):
+    case = await db.cases.find_one({"id": case_id}, {"_id": 0})
+    if not case:
+        raise HTTPException(status_code=404, detail="Case not found")
+    return CaseHistoryResponse(**case)
+
+@api_router.patch("/cases/{case_id}/status")
+async def update_case_status(case_id: str, status: str, current_user = Depends(get_current_user)):
+    if current_user["role"] != "doctor":
+        raise HTTPException(status_code=403, detail="Only doctors can update case status")
+    
+    await db.cases.update_one(
+        {"id": case_id},
+        {"$set": {"status": status}}
+    )
+    return {"message": "Status updated"}
+
+# Diet Compliance Tracking
+@api_router.post("/diet-compliance", response_model=DietComplianceResponse)
+async def create_diet_compliance(compliance: DietComplianceCreate, current_user = Depends(get_current_user)):
+    compliance_id = str(uuid.uuid4())
+    doc = {
+        "id": compliance_id,
+        "patient_id": compliance.patient_id,
+        "date": compliance.date,
+        "morning": compliance.morning,
+        "afternoon": compliance.afternoon,
+        "evening": compliance.evening,
+        "notes": compliance.notes
+    }
+    
+    # Check if entry already exists for this date
+    existing = await db.diet_compliance.find_one({
+        "patient_id": compliance.patient_id,
+        "date": compliance.date
+    })
+    
+    if existing:
+        await db.diet_compliance.update_one(
+            {"patient_id": compliance.patient_id, "date": compliance.date},
+            {"$set": doc}
+        )
+        return DietComplianceResponse(**doc)
+    else:
+        await db.diet_compliance.insert_one(doc)
+        return DietComplianceResponse(**doc)
+
+@api_router.get("/diet-compliance", response_model=List[DietComplianceResponse])
+async def get_diet_compliance(patient_id: str, current_user = Depends(get_current_user)):
+    compliance_records = await db.diet_compliance.find({"patient_id": patient_id}, {"_id": 0}).to_list(1000)
+    return [DietComplianceResponse(**c) for c in compliance_records]
+
 # Include router
 app.include_router(api_router)
 
