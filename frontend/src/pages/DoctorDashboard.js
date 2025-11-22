@@ -175,7 +175,7 @@ const DoctorDashboard = ({ user, setUser }) => {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Tabs defaultValue="appointments" className="w-full">
-          <TabsList className="grid w-full grid-cols-4 mb-8 bg-white rounded-xl p-1">
+          <TabsList className="grid w-full grid-cols-5 mb-8 bg-white rounded-xl p-1">
             <TabsTrigger value="appointments" data-testid="appointments-tab">
               <Calendar className="w-4 h-4 mr-2" />
               Appointments
@@ -183,6 +183,10 @@ const DoctorDashboard = ({ user, setUser }) => {
             <TabsTrigger value="patients" data-testid="patients-tab">
               <Users className="w-4 h-4 mr-2" />
               Patients
+            </TabsTrigger>
+            <TabsTrigger value="cases" data-testid="cases-tab">
+              <FolderOpen className="w-4 h-4 mr-2" />
+              Cases
             </TabsTrigger>
             <TabsTrigger value="prescriptions" data-testid="prescriptions-tab">
               <FileText className="w-4 h-4 mr-2" />
